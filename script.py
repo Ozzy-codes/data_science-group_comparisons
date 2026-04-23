@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
+import scipy.stats
 mlb=pd.read_csv('mlb.csv')
 print(mlb.head())
 print(mlb.shape)
@@ -49,3 +50,11 @@ print(len(largedifferences))
 
 smalldifferences=[diff for diff in alldifferences if abs(diff)>=0.6]
 print(len(smalldifferences))
+
+# Performing Hypothesis Testing - The t-test
+print("compare sample 1 to 2",scipy.stats.ttest_ind(sample1['height'], sample2['height']))
+print("compare sample 1 to 3",scipy.stats.ttest_ind(sample1['height'], sample3))
+
+# Mann-WHitney U test (Wilcoxo rank-sum test)
+print("compare sample 1 to 2",scipy.stats.mannwhitneyu(sample1['height'], sample2['height']))
+
